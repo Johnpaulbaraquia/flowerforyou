@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flower for you babe!💋🌹</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at center,#1a001f,#000);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Segoe UI;
+    color:white;
+    perspective:1500px;
+}
+
+h1{
+    position:absolute;
+    top:30px;
+    font-size:40px;
+    text-shadow:0 0 20px #ff3399;
+}
+
+/* Container */
+.scene{
+    display:flex;
+    gap:250px;
+    transform-style:preserve-3d;
+}
+
+/* Flower */
+.flower{
+    position:relative;
+    width:220px;
+    height:480px;
+    transform-style:preserve-3d;
+    transition:transform 0.2s ease-out;
+}
+
+/* Petals */
+.petal{
+    position:absolute;
+    width:150px;
+    height:200px;
+    background: radial-gradient(circle at 30% 30%, #ff99cc, #b30059);
+    border-radius:60% 60% 50% 50%;
+    top:50px;
+    left:35px;
+    transform-origin:bottom center;
+    box-shadow:0 25px 50px rgba(0,0,0,0.7);
+}
+
+/* 3D Layout */
+.petal:nth-child(1){ transform:rotateY(0deg) translateZ(80px); }
+.petal:nth-child(2){ transform:rotateY(45deg) translateZ(80px); }
+.petal:nth-child(3){ transform:rotateY(90deg) translateZ(80px); }
+.petal:nth-child(4){ transform:rotateY(135deg) translateZ(80px); }
+.petal:nth-child(5){ transform:rotateY(180deg) translateZ(80px); }
+.petal:nth-child(6){ transform:rotateY(225deg) translateZ(80px); }
+.petal:nth-child(7){ transform:rotateY(270deg) translateZ(80px); }
+.petal:nth-child(8){ transform:rotateY(315deg) translateZ(80px); }
+
+/* Lips */
+.lips{
+    position:absolute;
+    top:85px;
+    left:75px;
+    font-size:70px;
+    transform:translateZ(120px);
+    animation:pulse 2s infinite;
+    filter:drop-shadow(0 0 25px #ff0066);
+}
+
+/* Stem */
+.stem{
+    position:absolute;
+    top:260px;
+    left:104px;
+    width:12px;
+    height:230px;
+    background:linear-gradient(#40916c,#081c15);
+    border-radius:10px;
+    transform:translateZ(-40px);
+}
+
+/* Leaves */
+.leaf{
+    position:absolute;
+    width:110px;
+    height:70px;
+    background:linear-gradient(135deg,#52b788,#1b4332);
+    border-radius:70px 0 70px 0;
+}
+
+.leaf.left{
+    top:300px;
+    left:-50px;
+    transform:rotate(-40deg) translateZ(-20px);
+}
+
+.leaf.right{
+    top:340px;
+    right:-50px;
+    transform:rotate(40deg) translateZ(-20px);
+}
+
+/* Floating particles */
+.particle{
+    position:absolute;
+    color:#ff66b2;
+    font-size:20px;
+    animation:floatUp linear forwards;
+}
+
+/* Animations */
+@keyframes pulse{
+    0%{ transform:translateZ(120px) scale(1); }
+    50%{ transform:translateZ(120px) scale(1.25); }
+    100%{ transform:translateZ(120px) scale(1); }
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine's Day 🌹</h1>
+
+<div class="scene">
+
+    <!-- Flower 1 -->
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <!-- <div class="lips">💋</div> -->
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+    </div>
+
+    <!-- Flower 2 -->
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <!-- <div class="lips">💋</div> -->
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+    </div>
+
+</div>
+
+<script>
+/* Mouse Interactive Rotation */
+document.addEventListener("mousemove", (e)=>{
+    let x = (e.clientX / window.innerWidth - 0.5) * 40;
+    let y = (e.clientY / window.innerHeight - 0.5) * 40;
+
+    document.querySelectorAll(".flower").forEach(f=>{
+        f.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+});
+
+/* Floating hearts particles */
+function createParticle(){
+    const p=document.createElement("div");
+    p.classList.add("particle");
+    p.innerHTML="❤️";
+    p.style.left=Math.random()*100+"vw";
+    p.style.fontSize=(Math.random()*25+15)+"px";
+    p.style.animationDuration=(Math.random()*3+5)+"s";
+    document.body.appendChild(p);
+
+    setTimeout(()=>p.remove(),8000);
+}
+
+setInterval(createParticle,400);
+</script>
+
+</body>
+</html>
